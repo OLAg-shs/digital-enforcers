@@ -1,6 +1,7 @@
 // Digital Enforcers - interactive logic, gamification, progress saving
 
 const STORAGE_KEY = "digitalenforcers_progress_v1";
+const IS_STATIC_HOST = /\.github\.io$/i.test(location.hostname) || location.protocol === "file:";
 
 const defaultState = {
   completedLessons: [],
@@ -1288,6 +1289,10 @@ function renderCertificates() {
 async function renderLeaderboard() {
   const el = document.getElementById("leaderboardList");
   if (!el) return;
+  if (IS_STATIC_HOST) {
+    el.innerHTML = '<div class="progress-item"><span class="dot"></span><span>Leaderboard needs the server. Your progress is saved in this browser.</span></div>';
+    return;
+  }
   try {
     const data = await fetch("/api/leaderboard").then(r => r.json());
     if (!data.leaderboard || data.leaderboard.length === 0) {
@@ -1494,7 +1499,15 @@ function init() {
     }
   });
 
-  if (getToken()) {
+  if (IS_STATIC_HOST) {
+    // Static hosting (for example GitHub Pages) has no backend. Use guest mode with local storage.
+    const authArea = document.getElementById("authArea");
+    if (authArea) authArea.style.display = "none";
+    const userArea = document.getElementById("userArea");
+    if (userArea) userArea.style.display = "none";
+    const lbLink = document.querySelector('#mainNav a[data-route="leaderboard"]');
+    if (lbLink) lbLink.style.display = "none";
+  } else if (getToken()) {
     pullProgress().then(() => { renderLeaderboard(); renderCertificates(); });
   } else {
     renderLeaderboard();

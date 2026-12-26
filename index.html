@@ -8,12 +8,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="manifest" href="manifest.json?v=4" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
   <meta name="theme-color" content="#0b1220" />
-  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').then((reg) => reg.update()).catch(() => {});
+      });
+      let hadController = !!navigator.serviceWorker.controller;
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (hadController && !refreshing) { refreshing = true; window.location.reload(); }
+      });
+    }
+  </script>
 </head>
 <body>
   <script>(function(){try{if(localStorage.getItem('de_theme')==='dark')document.body.classList.add('dark');}catch(e){}})();</script>
@@ -280,10 +291,11 @@
     </div>
   </div>
 
-  <footer style="text-align:center; padding:24px 16px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); margin-top:40px;">
-    © 2026 Digital Enforcers. All rights reserved. Free cybersecurity education.
+  <footer id="siteFooter" style="text-align:center; padding:24px 16px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); margin-top:40px;">
+    <p style="margin:0 0 4px;">© 2026 Digital Enforcers. All rights reserved.</p>
+    <p style="margin:0;">Free cybersecurity education.</p>
   </footer>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
