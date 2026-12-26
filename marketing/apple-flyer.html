@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Beyond the Screen — Apple style</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: #e8e8ed; }
+  .canvas {
+    width: 1080px; height: 1350px;
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1d1d1f;
+    padding: 96px 80px;
+    display: flex; flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .canvas.square { height: 1080px; padding: 72px 64px; }
+
+  .eyebrow { font-size: 22px; font-weight: 500; color: #6e6e73; letter-spacing: -0.01em; margin-bottom: 12px; }
+  .title { font-size: 84px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.0; margin: 0 0 16px; }
+  .subtitle { font-size: 30px; font-weight: 400; color: #6e6e73; letter-spacing: -0.01em; margin: 0 0 64px; max-width: 760px; line-height: 1.25; }
+
+  .speakers { display: flex; gap: 32px; margin-bottom: 64px; }
+  .canvas.square .speakers { gap: 24px; margin-bottom: 48px; }
+  .speaker { flex: 1; text-align: left; }
+  .avatar {
+    width: 100%; aspect-ratio: 1 / 1;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #f5f5f7 0%, #e8e8ed 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; font-weight: 600; color: #86868b;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06);
+  }
+  .speaker-name { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 2px; }
+  .speaker-role { font-size: 17px; color: #6e6e73; margin: 0; }
+
+  .details { border-top: 1px solid #d2d2d7; padding-top: 40px; margin-bottom: 40px; }
+  .detail-row { display: flex; align-items: baseline; gap: 24px; margin-bottom: 20px; }
+  .detail-label { font-size: 15px; font-weight: 600; color: #86868b; text-transform: uppercase; letter-spacing: 0.06em; width: 120px; flex-shrink: 0; }
+  .detail-value { font-size: 26px; font-weight: 500; letter-spacing: -0.01em; }
+
+  .cta { margin-top: auto; }
+  .cta-line { font-size: 26px; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .cta-sub { font-size: 18px; color: #6e6e73; margin: 0 0 24px; }
+  .contact { display: inline-block; font-size: 18px; font-weight: 500; color: #0066cc; }
+  .foot { font-size: 14px; color: #86868b; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="eyebrow">CCCI Church presents</div>
+  <h1 class="title">Beyond the Screen</h1>
+  <p class="subtitle">A cybersecurity awareness event. Learn how scams work and how to protect yourself online.</p>
+
+  <div class="speakers">
+    <div class="speaker">
+      <div class="avatar">MQ</div>
+      <p class="speaker-name">Maccarthy Quest</p>
+      <p class="speaker-role">Cybersecurity</p>
+    </div>
+    <div class="speaker">
+      <div class="avatar">MB</div>
+      <p class="speaker-name">Micheal Buabeng</p>
+      <p class="speaker-role">Cybersecurity</p>
+    </div>
+    <div class="speaker">
+      <div class="avatar">OG</div>
+      <p class="speaker-name">Osborn Graham</p>
+      <p class="speaker-role">Cybersecurity</p>
+    </div>
+  </div>
+
+  <div class="details">
+    <div class="detail-row">
+      <div class="detail-label">Date</div>
+      <div class="detail-value">Saturday, 27 December 2026</div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-label">Time</div>
+      <div class="detail-value">9:00 AM – 12:00 PM</div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-label">Venue</div>
+      <div class="detail-value">CCCI Church, Main Auditorium</div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <p class="cta-line">Stay safe. Stay aware.</p>
+    <p class="cta-sub">Free entry. All are welcome.</p>
+    <span class="contact">WhatsApp: [CONTACT]</span>
+    <p class="foot">Digital Enforcers — Cybersecurity awareness initiative</p>
+  </div>
+</div>
+</body>
+</html>

@@ -81,6 +81,12 @@ Topics: launch, phishing, passwords and 2FA, Colonial Pipeline case study, deepf
 
 - `marketing/videos/launch-trailer.mp4` — 21 s, 9:16 (1080×1920). Slideshow of all 7 launch posts. Use for Reels, TikTok, Shorts.
 - `marketing/videos/event-promo.mp4` — 12 s, 4:5 (1080×1350). Slow zoom over the "Beyond the Screen" flyer. Use for feed posts and Stories.
+- `marketing/videos/story-scam.mp4` — 20 s, 9:16 (1080×1920). Short story: phishing link, account drained, impact, then the event invitation. Use for Reels, TikTok, Shorts.
+
+### Apple-style flyer
+
+- `marketing/apple-flyer.png` / `marketing/apple-flyer-square.png` — clean, minimal Apple-style design (white, large type, soft shadows).
+- `marketing/apple-flyer.html` / `marketing/render-apple.js` — source and renderer.
 
 ### View everything
 
