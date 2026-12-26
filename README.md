@@ -36,6 +36,33 @@ Open http://localhost:8000
 - GET /api/certificates
 - GET /api/leaderboard
 
+## Share on social media (flyer + QR code)
+
+All ready-to-post files are in `marketing/`:
+
+- `flyer.png` — branded flyer, 2160×2700 (4:5 portrait post / print).
+- `flyer-square.png` — branded square post, 2160×2160 (1:1).
+- `og-image.png` — link preview image, 2400×1260 (used by the `og:image` tag).
+- `qr-code.png` — QR code, teal on white, 784×784.
+- `qr-code-print.png` — QR code, pure black on white (best for printing).
+- `qr-code.svg` — vector QR code for any size.
+- `flyer.html` / `og-image.html` — source designs (edit text here, then re-render).
+
+The QR code opens **https://olag-shs.github.io/digital-enforcers/**.
+
+Re-render after editing (needs Node + Playwright + Chromium):
+
+```bash
+node marketing/render.js
+```
+
+Regenerate the QR code (needs `qrencode`):
+
+```bash
+cd marketing
+qrencode -o qr-code.png -s 16 -m 4 -l H --foreground=1F4D4D --background=FFFFFF "https://olag-shs.github.io/digital-enforcers/"
+```
+
 ## Stack
 
 FastAPI + SQLite backend, vanilla HTML/CSS/JS frontend.

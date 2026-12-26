@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Digital Enforcers — Flyer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #f6f2ea; }
+  .canvas {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    background:
+      radial-gradient(700px 520px at 92% -4%, rgba(217,119,6,0.14), transparent 65%),
+      radial-gradient(680px 560px at -8% 62%, rgba(31,77,77,0.10), transparent 65%),
+      #f6f2ea;
+    font-family: 'Inter', 'Noto Sans', system-ui, sans-serif; color: #1c1c1c;
+  }
+  .dots {
+    position: absolute; top: 150px; right: -60px; width: 340px; height: 340px;
+    background-image: radial-gradient(rgba(31,77,77,0.16) 2px, transparent 2px);
+    background-size: 22px 22px; border-radius: 50%; opacity: .8;
+  }
+  header {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 52px 64px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .mark {
+    width: 66px; height: 66px; border-radius: 16px; background: #1f4d4d; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 38px;
+  }
+  .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 38px; letter-spacing: -0.5px; }
+  .pill {
+    border: 1.5px solid rgba(31,77,77,0.35); color: #1f4d4d; border-radius: 999px;
+    padding: 12px 22px; font-size: 15px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase;
+  }
+  main { position: relative; z-index: 2; display: flex; gap: 44px; padding: 56px 64px 0; }
+  .left { width: 580px; flex: none; }
+  .eyebrow { color: #d97706; font-weight: 700; font-size: 16px; letter-spacing: 3.5px; text-transform: uppercase; }
+  h1 {
+    font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 88px;
+    line-height: 0.98; letter-spacing: -2.5px; margin-top: 22px;
+  }
+  h1 em { font-style: italic; color: #1f4d4d; }
+  .lead { margin-top: 26px; font-size: 25px; line-height: 1.45; color: #4a4540; max-width: 540px; }
+  .stats { display: flex; gap: 38px; margin-top: 38px; }
+  .stat b { display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 56px; line-height: 1; letter-spacing: -1.5px; }
+  .stat span { display: block; margin-top: 8px; font-size: 17px; color: #6b6560; font-weight: 500; }
+  .points { margin-top: 36px; display: flex; flex-direction: column; gap: 14px; }
+  .point { display: flex; align-items: flex-start; gap: 14px; font-size: 21px; font-weight: 500; color: #2a2724; }
+  .check {
+    flex: none; width: 28px; height: 28px; margin-top: 1px; border-radius: 50%;
+    background: #1f4d4d; color: #fff; font-size: 15px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .phone-wrap { position: relative; flex: 1; display: flex; justify-content: flex-end; }
+  .phone {
+    width: 344px; height: 690px; padding: 11px; border-radius: 46px;
+    background: #1c1c1c; box-shadow: 0 34px 70px rgba(28,28,28,0.30), 0 10px 24px rgba(28,28,28,0.18);
+    transform: rotate(2deg); position: relative; z-index: 2;
+  }
+  .phone-screen { width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: #f6f2ea; position: relative; }
+  .phone-screen img { width: 100%; display: block; }
+  .blob {
+    position: absolute; right: -22px; bottom: 10px; width: 380px; height: 380px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #e8c48e, #d97706 72%);
+    opacity: .28; filter: blur(2px);
+  }
+  footer {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+    background: #1f4d4d; border-top: 6px solid #d97706;
+    padding: 46px 64px 42px; display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  }
+  .cta-title { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 46px; color: #fff; letter-spacing: -0.8px; line-height: 1.05; }
+  .url { margin-top: 14px; font-size: 25px; font-weight: 600; color: #f2b35c; letter-spacing: 0.3px; }
+  .meta { margin-top: 16px; font-size: 19px; color: rgba(255,255,255,0.86); }
+  .copy { margin-top: 12px; font-size: 14px; color: rgba(255,255,255,0.55); }
+  .qr-card {
+    flex: none; background: #fff; border-radius: 26px; padding: 14px 14px 12px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.25); text-align: center;
+  }
+  .qr-card img { width: 190px; height: 190px; display: block; }
+  .qr-card span { display: block; margin-top: 6px; font-size: 13px; font-weight: 700; letter-spacing: 3px; color: #1f4d4d; }
+
+  /* Square (1:1) social post variant */
+  .canvas.square { height: 1080px; }
+  .canvas.square header { padding-top: 40px; }
+  .canvas.square main { padding-top: 38px; }
+  .canvas.square .eyebrow { font-size: 14px; }
+  .canvas.square h1 { font-size: 76px; margin-top: 16px; letter-spacing: -2px; }
+  .canvas.square .lead { font-size: 21px; margin-top: 18px; }
+  .canvas.square .stats { margin-top: 26px; gap: 32px; }
+  .canvas.square .stat b { font-size: 48px; }
+  .canvas.square .stat span { font-size: 15px; margin-top: 6px; }
+  .canvas.square .points { margin-top: 26px; gap: 11px; }
+  .canvas.square .point { font-size: 18px; }
+  .canvas.square .check { width: 25px; height: 25px; font-size: 13px; }
+  .canvas.square .phone { width: 300px; height: 646px; border-radius: 42px; }
+  .canvas.square .phone-screen { border-radius: 32px; }
+  .canvas.square .dots { display: none; }
+  .canvas.square footer { padding: 30px 64px; }
+  .canvas.square .cta-title { font-size: 38px; }
+  .canvas.square .url { font-size: 22px; margin-top: 10px; }
+  .canvas.square .meta { font-size: 17px; margin-top: 12px; }
+  .canvas.square .copy { margin-top: 8px; }
+  .canvas.square .qr-card { padding: 12px 12px 10px; border-radius: 22px; }
+  .canvas.square .qr-card img { width: 152px; height: 152px; }
+  .canvas.square .qr-card span { font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="dots"></div>
+  <header>
+    <div class="brand">
+      <div class="mark">D</div>
+      <div class="brand-name">Digital Enforcers</div>
+    </div>
+    <div class="pill">Free cybersecurity education</div>
+  </header>
+
+  <main>
+    <div class="left">
+      <div class="eyebrow">Interactive &middot; Free &middot; For everyone</div>
+      <h1>Learn to stay safe <em>online.</em></h1>
+      <p class="lead">Short, interactive lessons that show you how to spot scams, protect your accounts, and fight back against hackers.</p>
+      <div class="stats">
+        <div class="stat"><b>20</b><span>Modules</span></div>
+        <div class="stat"><b>82</b><span>Lessons</span></div>
+        <div class="stat"><b>10</b><span>Games</span></div>
+        <div class="stat"><b>18</b><span>Case studies</span></div>
+      </div>
+      <div class="points">
+        <div class="point"><span class="check">&#10003;</span><span>Real-world cases, news and video reveals</span></div>
+        <div class="point"><span class="check">&#10003;</span><span>Pass the exam and earn a branded certificate</span></div>
+        <div class="point"><span class="check">&#10003;</span><span>Daily safety tips, e-books and a password tester</span></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="blob"></div>
+      <div class="phone">
+        <div class="phone-screen"><img src="site-mobile.png" alt="Digital Enforcers on a phone" /></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-text">
+      <div class="cta-title">Scan to start learning.</div>
+      <div class="url">olag-shs.github.io/digital-enforcers</div>
+      <div class="meta">Free &nbsp;&middot;&nbsp; No account needed &nbsp;&middot;&nbsp; Works on your phone</div>
+      <div class="copy">&copy; 2026 Digital Enforcers. All rights reserved.</div>
+    </div>
+    <div class="qr-card">
+      <img src="qr-code.png" alt="QR code to open Digital Enforcers" />
+      <span>SCAN ME</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

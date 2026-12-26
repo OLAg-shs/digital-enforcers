@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Digital Enforcers — Social share image</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #f6f2ea; }
+  .canvas {
+    position: relative; width: 1200px; height: 630px; overflow: hidden;
+    background:
+      radial-gradient(620px 460px at 100% 0%, rgba(217,119,6,0.14), transparent 65%),
+      radial-gradient(620px 520px at -10% 100%, rgba(31,77,77,0.10), transparent 65%),
+      #f6f2ea;
+    font-family: 'Inter', 'Noto Sans', system-ui, sans-serif; color: #1c1c1c;
+    display: flex; align-items: center; gap: 40px; padding: 0 64px;
+  }
+  .left { width: 560px; flex: none; position: relative; z-index: 2; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .mark {
+    width: 54px; height: 54px; border-radius: 13px; background: #1f4d4d; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 31px;
+  }
+  .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 31px; letter-spacing: -0.4px; }
+  h1 {
+    font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 70px;
+    line-height: 0.98; letter-spacing: -2px; margin-top: 28px;
+  }
+  h1 em { font-style: italic; color: #1f4d4d; }
+  .lead { margin-top: 18px; font-size: 21px; line-height: 1.42; color: #4a4540; }
+  .meta { margin-top: 22px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .url { font-size: 20px; font-weight: 700; color: #1f4d4d; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: #d97706; }
+  .note { font-size: 17px; color: #6b6560; font-weight: 500; }
+  .right { position: relative; flex: 1; height: 100%; }
+  .screen {
+    position: absolute; right: -6px; top: 108px; width: 520px; border-radius: 22px; overflow: hidden;
+    border: 1px solid #e5dfd3; background: #fff;
+    box-shadow: 0 26px 60px rgba(28,28,28,0.22), 0 8px 18px rgba(28,28,28,0.12);
+    transform: rotate(-1.5deg);
+  }
+  .screen-bar { height: 34px; background: #efe9dd; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid #e5dfd3; }
+  .screen-bar i { width: 10px; height: 10px; border-radius: 50%; background: #d6cfc1; display: block; }
+  .screen img { width: 100%; display: block; }
+  .qr {
+    position: absolute; left: 6px; bottom: 44px; z-index: 3; background: #fff; border-radius: 20px;
+    padding: 11px 11px 9px; box-shadow: 0 20px 44px rgba(28,28,28,0.28); text-align: center;
+    transform: rotate(2deg);
+  }
+  .qr img { width: 150px; height: 150px; display: block; }
+  .qr span { display: block; margin-top: 4px; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; color: #1f4d4d; }
+  .accent {
+    position: absolute; right: 250px; top: 40px; width: 160px; height: 160px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #e8c48e, #d97706 72%); opacity: .3;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="left">
+    <div class="brand">
+      <div class="mark">D</div>
+      <div class="brand-name">Digital Enforcers</div>
+    </div>
+    <h1>Learn to stay safe <em>online.</em></h1>
+    <p class="lead">Free, interactive cybersecurity lessons, games and real case studies. Pass the exam and earn a branded certificate.</p>
+    <div class="meta">
+      <span class="url">olag-shs.github.io/digital-enforcers</span>
+      <span class="dot"></span>
+      <span class="note">Free &middot; No account needed</span>
+    </div>
+  </div>
+  <div class="right">
+    <div class="accent"></div>
+    <div class="screen">
+      <div class="screen-bar"><i></i><i></i><i></i></div>
+      <img src="site-desktop.png" alt="Digital Enforcers website" />
+    </div>
+    <div class="qr">
+      <img src="qr-code.png" alt="QR code" />
+      <span>SCAN ME</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
