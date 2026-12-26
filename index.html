@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
   <meta name="theme-color" content="#0b1220" />
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </head>
@@ -28,12 +29,12 @@
       <a href="#cases" data-route="cases">Cases</a>
       <a href="#news" data-route="news">News</a>
       <a href="#exam" data-route="exam">Exam</a>
+      <a href="#certificates" data-route="certificates">Certificates</a>
       <a href="#progress" data-route="progress">Progress</a>
       <a href="#leaderboard" data-route="leaderboard">Leaderboard</a>
     </nav>
     <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
-    <button class="btn btn-ghost btn-sm" id="themeToggle" aria-label="Toggle theme" onclick="var d=!document.body.classList.contains('dark');document.body.classList.toggle('dark',d);this.textContent=d?'☀️':'🌙';localStorage.setItem('de_theme',d?'dark':'light');">🌙</button>
-    <script>(function(){var b=document.getElementById('themeToggle');if(b&&document.body.classList.contains('dark'))b.textContent='☀️';})();</script>
+    <button class="btn btn-ghost btn-sm" id="themeToggle" aria-label="Toggle theme">🌙</button>
     <div class="auth-area" id="authArea">
       <button class="btn btn-ghost btn-sm" id="loginBtn">Log in</button>
       <button class="btn btn-primary btn-sm" id="registerBtn">Sign up</button>
