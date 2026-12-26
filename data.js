@@ -298,18 +298,14 @@ const caseStudies = [
 
 /* ---------- News ---------- */
 const newsItems = [
-  { date: "2025-11", title: "Rise in AI-powered phishing", summary: "Attackers use AI to write perfect, personalized phishing emails at scale.", takeaway: "Slow down. Verify senders. Don't trust polish alone." , videoId: "XBkzBrXlle0"},
-  { date: "2025-10", title: "QR code scams in parking lots", summary: "Fake QR stickers on meters and signs redirect to payment-stealing sites.", takeaway: "Check the URL after scanning. Use the official app." , videoId: "XBkzBrXlle0"},
-  { date: "2025-09", title: "Deepfake voice fraud grows", summary: "Cloned voices of family members used to request urgent money transfers.", takeaway: "Always verify with a callback or a secret question." , videoId: "gLoI9hAX9dw"},
-  { date: "2025-08", title: "SIM swap attacks target crypto users", summary: "Attackers port phone numbers to bypass SMS 2FA and drain accounts.", takeaway: "Use authenticator apps. Add a carrier PIN." , videoId: "64p_WkYc9d0"},
-  { date: "2025-07", title: "Ransomware hits small businesses", summary: "Small firms with weak backups are prime targets.", takeaway: "Keep offline backups. Patch systems." , videoId: "eyyogKy3tW0"},
-  { date: "2025-06", title: "MFA fatigue attacks increase", summary: "Attackers spam push notifications until a user approves.", takeaway: "Use number-matching MFA. Never approve unexpected prompts." , videoId: "xSGJQWxeflk"},
-  { date: "2025-05", title: "Fake job scams on social media", summary: "Scammers post fake jobs and ask for fees or personal data.", takeaway: "Real employers never ask for upfront fees." , videoId: "CDhAOvsyw2s"},
-  { date: "2025-04", title: "Password reuse still top cause of account takeover", summary: "Leaked passwords from old breaches are tried everywhere.", takeaway: "Use unique passwords with a manager." , videoId: "vKPGZHoHX8k"},
-  { date: "2025-03", title: "IoT botnets expand", summary: "Compromised smart devices used in large DDoS attacks.", takeaway: "Change default passwords. Update firmware." , videoId: "jgpOTPVlCq8"},
-  { date: "2025-02", title: "OAuth consent phishing", summary: "Malicious apps request account access via OAuth.", takeaway: "Review connected apps. Grant least privilege." , videoId: "JlQovysQBn0"},
-  { date: "2025-01", title: "Rise in quishing", summary: "QR code phishing grows in public spaces.", takeaway: "Verify URLs after scanning." , videoId: "XBkzBrXlle0"},
-  { date: "2024-12", title: "Deepfake video scams", summary: "Synthetic videos used to impersonate executives.", takeaway: "Verify out of band." , videoId: "gLoI9hAX9dw"}
+  { date: "2026-12", title: "Ghana banks hit by cyber attacks", summary: "Ghana says hackers disrupted banking services and restricted withdrawals in late November 2026.", takeaway: "Keep backups. Verify payment requests. Expect financial systems to pause in a real attack." , videoId: "rEX4GdfTfCg"},
+  { date: "2026-11", title: "Mobile money fraud hits Ghanaian wallets", summary: "People report unauthorized mobile money withdrawals and money moved across many numbers fast.", takeaway: "Use a carrier PIN. Never share OTPs. Watch for sudden phone service loss." , videoId: "zA3N20SVQJU"},
+  { date: "2026-10", title: "University portal attacked from outside", summary: "A university self-service portal was hit by an automated attack from outside the school.", takeaway: "Keep your login PIN secret. Use strong passwords. Watch for phishing emails." , videoId: "XBkzBrXlle0"},
+  { date: "2026-09", title: "Online fraud is now the top cybercrime type", summary: "Online fraud accounts for nearly half of reported cybersecurity cases.", takeaway: "Slow down. Verify anyone asking for money or codes." , videoId: "CDhAOvsyw2s"},
+  { date: "2026-05", title: "SIM swap scams steal mobile money", summary: "Scammers forge ID to swap SIMs and take over mobile money accounts.", takeaway: "Add a PIN to your phone account. Prefer authenticator apps over SMS." , videoId: "64p_WkYc9d0"},
+  { date: "2025-04", title: "Telco data incident affects customers", summary: "A large telecom said some customer data may have been affected.", takeaway: "Change passwords after any breach. Watch for phishing that mentions it." , videoId: "XBkzBrXlle0"},
+  { date: "2024-12", title: "Deepfake video scams", summary: "Synthetic videos used to impersonate executives and family members.", takeaway: "Verify urgent money requests by phone or a secret question." , videoId: "gLoI9hAX9dw"},
+  { date: "2024-05", title: "WhatsApp takeover scam hits families", summary: "Attackers took over WhatsApp accounts and asked friends and family for money.", takeaway: "If a 'friend' asks for money, call them on a known number first." , videoId: "uvKTMgWRPw4"}
 ];
 
 /* ---------- Tips & Checklist ---------- */
