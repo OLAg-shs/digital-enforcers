@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Enforcers — Learn to stay safe online</title>
+  <meta name="description" content="Free, interactive cybersecurity education. Learn how to avoid getting hacked, earn XP, unlock badges, earn certificates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b1220" />
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+</head>
+<body>
+  <script>(function(){try{if(localStorage.getItem('de_theme')==='dark')document.body.classList.add('dark');}catch(e){}})();</script>
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">D</span>
+      <span class="brand-name">Digital Enforcers</span>
+    </a>
+    <nav class="nav" id="mainNav">
+      <a href="#home" data-route="home">Home</a>
+      <a href="#learn" data-route="learn">Learn</a>
+      <a href="#play" data-route="play">Play</a>
+      <a href="#library" data-route="library">Library</a>
+      <a href="#cases" data-route="cases">Cases</a>
+      <a href="#news" data-route="news">News</a>
+      <a href="#exam" data-route="exam">Exam</a>
+      <a href="#progress" data-route="progress">Progress</a>
+      <a href="#leaderboard" data-route="leaderboard">Leaderboard</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <button class="btn btn-ghost btn-sm" id="themeToggle" aria-label="Toggle theme" onclick="var d=!document.body.classList.contains('dark');document.body.classList.toggle('dark',d);this.textContent=d?'☀️':'🌙';localStorage.setItem('de_theme',d?'dark':'light');">🌙</button>
+    <script>(function(){var b=document.getElementById('themeToggle');if(b&&document.body.classList.contains('dark'))b.textContent='☀️';})();</script>
+    <div class="auth-area" id="authArea">
+      <button class="btn btn-ghost btn-sm" id="loginBtn">Log in</button>
+      <button class="btn btn-primary btn-sm" id="registerBtn">Sign up</button>
+    </div>
+    <div class="user-area" id="userArea" style="display:none;">
+      <div class="xp-pill" id="xpPill">Lv 1 · 0 XP</div>
+      <span class="user-name" id="userChip"></span>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- HOME -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <div class="hero-inner">
+          <p class="eyebrow">Free cybersecurity education</p>
+          <h1 class="display">Learn to stay safe <em>online</em>.</h1>
+          <p class="hero-sub">Hackers attack every 39 seconds. You can fight back. Take short, interactive lessons, earn XP, unlock badges, pass the exam, and earn a certificate you can share.</p>
+          <div class="hero-actions">
+            <a href="#learn" class="btn btn-primary">Start learning</a>
+            <a href="#play" class="btn btn-ghost">Play a game</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong id="statModules">0</strong><span>Modules</span></div>
+            <div class="stat"><strong id="statLessons">0</strong><span>Lessons</span></div>
+            <div class="stat"><strong id="statGames">0</strong><span>Games</span></div>
+            <div class="stat"><strong id="statCases">0</strong><span>Case studies</span></div>
+          </div>
+        </div>
+        <div class="hero-demo">
+          <div class="demo-card">
+            <p class="demo-label">Try it now — test a password</p>
+            <input type="text" id="heroPw" class="demo-input" placeholder="Type a password..." />
+            <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+            <p class="strength-text" id="strengthText">Start typing to check strength</p>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container">
+          <div class="card" style="margin-bottom:24px;">
+            <h3 style="margin:0 0 6px;">Tip of the day</h3>
+            <p id="dailyTipText" style="margin:0 0 10px;"></p>
+            <button class="btn btn-ghost btn-sm" id="notifyBtn">Enable daily tip notifications</button>
+          </div>
+          <h2 class="section-title">How it works</h2>
+          <p class="lead">Three steps. No jargon. No cost.</p>
+          <div class="steps">
+            <div class="step"><span class="step-num">01</span><h3>Learn</h3><p>Short lessons explain real threats in plain words. Each ends with a real-world story.</p></div>
+            <div class="step"><span class="step-num">02</span><h3>Play</h3><p>Mini games train your eye to spot scams fast.</p></div>
+            <div class="step"><span class="step-num">03</span><h3>Prove it</h3><p>Pass the exam and earn a branded certificate you can share.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="section alt">
+        <div class="container">
+          <h2 class="section-title">Continue learning</h2>
+          <p class="lead">Pick up where you left off.</p>
+          <div id="homeContinue" class="module-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARN -->
+    <section id="view-learn" class="view" hidden>
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Learning modules</h2>
+              <p class="lead">Pick a topic. Read the lesson. Mark it done. Your progress is saved.</p>
+            </div>
+          </div>
+          <div class="module-grid" id="moduleGrid"></div>
+        </div>
+      </div>
+      <div class="section" id="lessonView" style="display:none;">
+        <div class="container narrow">
+          <button class="btn btn-ghost btn-sm" id="backToModules">← Back to modules</button>
+          <div id="lessonContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAY -->
+    <section id="view-play" class="view" hidden>
+      <div class="section">
+        <div class="container">
+          <h2 class="section-title">Playground</h2>
+          <p class="lead">Train your instincts with quick games. Each win earns XP.</p>
+          <div class="game-tabs" id="gameTabs"></div>
+          <div class="game-area" id="gameArea"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section id="view-library" class="view" hidden>
+      <div class="section">
+        <div class="container">
+          <h2 class="section-title">Library</h2>
+          <p class="lead">Free e-books and videos. Learn at your own pace.</p>
+          <h3 class="lib-heading">E-books</h3>
+          <div class="ebook-grid" id="ebookGrid"></div>
+          <h3 class="lib-heading" style="margin-top:40px;">Videos</h3>
+          <div class="video-grid" id="videoGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASES -->
+    <section id="view-cases" class="view" hidden>
+      <div class="section">
+        <div class="container">
+          <h2 class="section-title">Real case studies</h2>
+          <p class="lead">How one small mistake led to a big disaster. And how to avoid it.</p>
+          <div id="caseList" class="case-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="view-news" class="view" hidden>
+      <div class="section">
+        <div class="container">
+          <h2 class="section-title">Real-world news</h2>
+          <p class="lead">Recent attacks and scams in the news. Learn from them.</p>
+          <div id="newsList" class="news-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXAM -->
+    <section id="view-exam" class="view" hidden>
+      <div class="section">
+        <div class="container narrow">
+          <h2 class="section-title">Final exam</h2>
+          <p class="lead">Pass with 75% or higher to earn your Digital Enforcers certificate.</p>
+          <div id="examBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="view-certificates" class="view" hidden>
+      <div class="section">
+        <div class="container">
+          <h2 class="section-title">Certificates</h2>
+          <p class="lead">Your earned certificates. Download or share them.</p>
+          <div id="certList" class="cert-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="view-progress" class="view" hidden>
+      <div class="section">
+        <div class="container">
+          <h2 class="section-title">Your progress</h2>
+          <p class="lead">Everything is saved. No account needed for guests.</p>
+          <div class="progress-layout">
+            <div class="progress-ring-card">
+              <div class="ring-wrap">
+                <svg class="ring" viewBox="0 0 120 120">
+                  <circle class="ring-bg" cx="60" cy="60" r="52" />
+                  <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52" />
+                </svg>
+                <div class="ring-text">
+                  <strong id="ringPct">0%</strong>
+                  <span>complete</span>
+                </div>
+              </div>
+              <p class="ring-sub" id="progressText">0 of 0 lessons done</p>
+            </div>
+            <div class="badges-card">
+              <h3>Badges</h3>
+              <div class="badges" id="badgesBox"></div>
+              <h3 style="margin-top:20px;">Streak</h3>
+              <p class="streak" id="streakText">0 days</p>
+            </div>
+          </div>
+          <div class="progress-list" id="progressList"></div>
+          <div class="progress-actions">
+            <button class="btn btn-ghost btn-sm" id="resetProgress">Reset progress</button>
+            <button class="btn btn-primary btn-sm" id="exportProgress">Export progress</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section id="view-leaderboard" class="view" hidden>
+      <div class="section">
+        <div class="container narrow">
+          <h2 class="section-title">Leaderboard</h2>
+          <p class="lead">Top learners by XP.</p>
+          <div class="panel">
+            <div id="leaderboardList" class="progress-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIPS & CHECKLIST (in progress? put in home? keep separate small section in progress) -->
+    <section id="view-tips" class="view" hidden>
+      <div class="section">
+        <div class="container">
+          <h2 class="section-title">Daily tips & safety checklist</h2>
+          <p class="lead">Quick tips and a checklist to track your habits.</p>
+          <div class="tips-grid" id="tipsGrid"></div>
+          <div class="checklist-box" id="checklistBox" style="margin-top:24px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Auth modal -->
+  <div class="modal-backdrop" id="modalBackdrop" style="display:none;">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <h2 id="modalTitle">Log in</h2>
+      <form id="authForm">
+        <label>Username or email</label>
+        <input type="text" id="authUser" required />
+        <label id="emailLabel" style="display:none;">Email</label>
+        <input type="email" id="authEmail" style="display:none;" />
+        <label>Password</label>
+        <input type="password" id="authPass" required />
+        <p class="form-error" id="formError"></p>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:16px;" id="authSubmit">Log in</button>
+      </form>
+      <p class="small" id="modalSwitch">No account? <a href="#" id="switchMode">Sign up</a></p>
+    </div>
+  </div>
+
+  <!-- Certificate modal -->
+  <div class="modal-backdrop" id="certModalBackdrop" style="display:none;">
+    <div class="modal" style="max-width:640px;">
+      <button class="modal-close" id="certModalClose">✕</button>
+      <div id="certModalContent"></div>
+    </div>
+  </div>
+
+  <footer style="text-align:center; padding:24px 16px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); margin-top:40px;">
+    © 2026 Digital Enforcers. All rights reserved. Free cybersecurity education.
+  </footer>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
