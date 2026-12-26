@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond the Screen — Cybersecurity Awareness</title>
+<style>
+  :root{
+    --bg:#10161f;
+    --panel:#0c141c;
+    --line:#00ffc8;
+    --line-dim:#2a3545;
+    --danger:#ff3b3b;
+    --warn:#ffcb3b;
+    --text:#b0b8c4;
+    --white:#ffffff;
+    --accent:#00ffc8;
+    --green-dim:#163a30;
+    --blue:#5b8ce8;
+    --amber:#5a441e;
+    --amber-line:#322a14;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--white);
+    font-family:Consolas,"Courier New",monospace;height:100%}
+  body{display:flex;flex-direction:column;overflow:hidden}
+  .stage{flex:1;position:relative;overflow:hidden}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;
+    padding:0.6in 0.6in;overflow:auto;animation:fade .35s ease}
+  .slide.active{display:flex}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .kicker{font-size:11px;color:var(--accent);font-weight:bold;letter-spacing:.04em}
+  .bar{position:absolute;left:0.6in;top:0.68in;width:12.1in;height:0;
+    border-top:1.5px solid var(--accent)}
+  h1{font-size:38px;font-weight:bold;margin:0 0 0.1in;line-height:1.05}
+  .sub{font-size:16px;color:var(--text);font-style:italic;margin:0}
+  .panel{position:absolute;left:0.6in;top:1in;width:12.1in;height:4.9in;
+    background:var(--panel);border:1px solid var(--line);border-radius:4px}
+  .panel .pad{padding:0.5in 0.6in}
+  .dots{display:flex;gap:0.12in;padding:0.1in 0;flex-wrap:wrap}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
+  .dot.danger{background:var(--danger)}
+  .dot.warn{background:var(--warn)}
+  .list{font-size:16px;color:var(--text);line-height:1.4;margin:0.1in 0}
+  .list li{margin:0.04in 0}
+  .list .acc{color:var(--accent);font-weight:bold}
+  .box{background:var(--panel);border:1px solid var(--line-dim);border-radius:4px;
+    padding:0.18in 0.2in;margin-top:0.1in}
+  .box-row{display:flex;gap:0.2in}
+  .box-col{flex:1}
+  .code{background:#1a222e;border:1px solid var(--line-dim);border-radius:3px;
+    padding:0.12in 0.18in;font-size:12px;color:var(--accent);line-height:1.2;
+    white-space:pre;overflow:auto;margin-top:0.05in}
+  .pill{font-size:11px;font-weight:bold;padding:0.05in 0.12in;border-radius:3px}
+  .pill.red{background:var(--danger);color:#0b1218}
+  .pill.green{background:var(--green-dim);color:var(--accent)}
+  .pill.blue{background:var(--blue);color:#0b1218}
+  .pill.yellow{background:var(--warn);color:#0b1218}
+  .pill.amber{background:var(--amber);color:var(--warn)}
+  .step{display:flex;align-items:center;gap:0.12in;margin:0.08in 0}
+  .step .n{font-size:16px;font-weight:bold;color:var(--accent);width:1.2rem}
+  .step .t{font-size:15px;font-weight:bold}
+  .step .d{font-size:13px;color:var(--text)}
+  .foot{position:absolute;bottom:0.18in;left:0.4in;font-size:10px;color:var(--text)}
+  .num{position:absolute;bottom:0.18in;right:0.4in;font-size:10px;color:var(--text)}
+  .nav{position:absolute;bottom:0.4in;right:0.6in;display:flex;gap:0.3in}
+  .nav button{background:#1a222e;border:1px solid var(--line-dim);color:var(--accent);
+    font-family:inherit;font-size:11px;padding:0.12in 0.22in;cursor:pointer;border-radius:3px}
+  .nav button:hover{border-color:var(--accent)}
+  .speaker-tag{position:absolute;top:0.68in;right:0.6in;font-size:10px;font-weight:bold;
+    padding:0.04in 0.14in;border-radius:3px;color:#0b1218}
+  .speaker-tag.a{background:var(--danger)}
+  .speaker-tag.b{background:var(--blue)}
+  .speaker-tag.c{background:var(--warn)}
+  .speech{font-size:14px;color:var(--text);line-height:1.4;}
+  .speech b{color:var(--white)}
+  .layout{display:grid;grid-template-columns:1fr 1fr;gap:0.3in;padding:0.1in 0}
+  .card{background:var(--panel);border:1px solid var(--line-dim);border-radius:4px;
+    padding:0.18in 0.2in}
+  .card h3{margin:0 0 0.1in;font-size:15px}
+  .card .small{font-size:11px;color:var(--accent);font-weight:bold;margin-bottom:0.08in}
+  .who{flex:1;background:#0e1520;border:1px solid #202838;border-radius:4px;
+    padding:0.18in 0.2in}
+  .who .topbar{height:0.32in;border-radius:4px 4px 0 0;margin:-0.18in -0.2in 0.18in;
+    background:var(--accent)}
+  .who .topbar.a{background:var(--danger)}
+  .who .topbar.b{background:var(--blue)}
+  .who .topbar.c{background:var(--warn)}
+  .who .name{font-size:17px;font-weight:bold}
+  .who .role{font-size:13px;color:var(--text)}
+  .bigline{font-size:20px;color:var(--text);line-height:1.4;line-height:1.4}
+  .bigline b{color:var(--white)}
+  .greenblock{background:var(--green-dim);border:1px solid #1a3a30;border-radius:4px;
+    padding:0.18in 0.2in}
+  .amberblock{background:var(--amber);border:1px solid var(--amber-line);border-radius:4px;
+    padding:0.18in 0.2in}
+  .quote{font-size:18px;color:var(--text);line-height:1.4}
+  .author{font-size:13px;color:var(--text);font-style:italic;margin-top:0.14in}
+  .gap-section{margin-top:0.12in}
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    .panel, .bar, .foot, .num, .nav, .speaker-tag{
+      left:0.35in;right:0.35in;width:auto}
+    .panel{width:auto;left:0.35in;right:0.35in}
+    .bar{width:auto;left:0.35in}
+    .slide{padding:0.4in 0.35in;overflow:auto}
+    h1{font-size:32px}
+  }
+  @media (max-height:600px){
+    .slide{padding:0.2in 0.5in}
+    h1{font-size:32px}
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+
+<!-- 1 -->
+<section class="slide active" data-slide="1">
+  <span class="kicker">PRESENTATION · THREE SPEAKERS · LIVE DEMO INCLUDED</span>
+  <div class="bar"></div>
+  <div class="panel">
+    <div class="pad">
+      <h1 style="margin-top:0.35in">BEYOND THE SCREEN</h1>
+      <p class="sub">Cybersecurity awareness, told with a live RAT demo, a WhatsApp takeover, and the scams people fall for every day</p>
+      <ul class="list" style="margin-top:0.4in">
+        <li>Three presenters.</li>
+        <li>One demo built from scratch.</li>
+        <li>No slides that just say "do this, do that."</li>
+        <li>We show the why behind the advice.</li>
+      </ul>
+      <p style="font-size:18px;color:var(--accent);font-weight:bold;margin-top:0.5in">
+        What happens behind the screen, and what you can do about it.
+      </p>
+    </div>
+  </div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">1</div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-slide="2">
+  <span class="kicker">HOW WE WILL DO THIS TOGETHER</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">Three people, one story</h1>
+  <p class="sub">We each own a part of the session</p>
+  <div style="display:flex;gap:0.2in;margin-top:0.22in">
+    <div class="who" style="flex:1">
+      <div class="topbar a"></div>
+      <p class="name">You <span style="color:var(--text);font-weight:normal">(the builder)</span></p>
+      <p class="role">RAT demo — the calculator app and what it does behind the screen</p>
+    </div>
+    <div class="who" style="flex:1">
+      <div class="topbar b"></div>
+      <p class="name">Speaker 2</p>
+      <p class="role">How WhatsApp gets taken, in plain steps</p>
+    </div>
+    <div class="who" style="flex:1">
+      <div class="topbar c"></div>
+      <p class="name">Speaker 3</p>
+      <p class="role">The scams people fall for, and the habits that stop them</p>
+    </div>
+  </div>
+  <ul class="list" style="margin-top:0.4in">
+    <li>We do not read the slides.</li>
+    <li>We show them the app, the messages, and the moments where people make the wrong tap.</li>
+    <li>If a slide says "live demo", that is the part to watch, not the part to skip.</li>
+  </ul>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">2</div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-slide="3">
+  <span class="speaker-tag a">SPEAKER A</span>
+  <span class="kicker">PART 1 · THE DEMO</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">A calculator app</h1>
+  <p class="sub">It looks boring. That is the point. Behind the screen, it calls a server somewhere else.</p>
+  <ul class="list" style="margin-top:0.25in">
+    <li>You open it. Nothing scary happens on screen.</li>
+    <li>That is exactly why it works.</li>
+    <li>Behind the screen it reaches out to a command server.</li>
+    <li>From there, the attacker can ask the phone to do real things.</li>
+  </ul>
+  <div class="box" style="margin-top:0.3in">
+    <p style="font-size:12px;color:var(--accent);font-weight:bold;margin:0">$ the part you never see</p>
+    <div class="code" style="margin-top:0.1in">&gt; Calculator opens, looks normal
+&gt; Phone calls home over data
+&gt; Server learns:
+    - device model
+    - OS version
+    - you are online</div>
+  </div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">3</div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-slide="4">
+  <span class="speaker-tag a">SPEAKER A</span>
+  <span class="kicker">PART 1 · BEFORE YOU BEGIN</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">Set the stage before the demo</h1>
+  <p class="sub">Do this once, then forget it, so the demo stays clean and safe.</p>
+  <div class="layout" style="margin-top:0.25in">
+    <div class="card">
+      <span class="pill red" style="margin-bottom:0.1in;display:inline-block">PREP</span>
+      <h3 style="margin-top:0.02in">Before you plug in and start</h3>
+      <ul class="list">
+        <li>Use a phone you can wipe after.</li>
+        <li>Control everything from your own server. No outside link you do not own.</li>
+        <li>Keep the phone offline except when you want the call home.</li>
+        <li>Do not demo on a phone that has real passwords or real accounts on it.</li>
+        <li>Say out loud what the audience is about to see, before you show it.</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--green-dim);border-color:#1a3a30">
+      <span class="pill" style="margin-bottom:0.1in;display:inline-block">SAY THIS</span>
+      <h3 style="margin-top:0.02in">What to say in one breath</h3>
+      <p class="speech">"This looks like a calculator. It also looks safe.<br>
+      Behind the screen, it talks to a server.<br>
+      From that server, someone can ask the phone to read your SMS, find where you are, take a photo, and pull your files."</p>
+    </div>
+  </div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">4</div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-slide="5">
+  <span class="speaker-tag a">SPEAKER A</span>
+  <span class="kicker">PART 1 · DEMO RUN SHEET</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">Talk them through each step while they watch</h1>
+  <p class="sub">Do one thing at a time. Let each thing land before the next.</p>
+  <div class="step"><span class="n">1</span><div><span class="t">Show the app</span><br><span class="d">Open the calculator. Let it sit there. No alarms yet. Let them see that it looks boring.</span></div></div>
+  <div class="step"><span class="n">2</span><div><span class="t">Show the phone calling home</span><br><span class="d">Point to phone data showing traffic. Say: "nothing on screen, but something is moving."</span></div></div>
+  <div class="step"><span class="n">3</span><div><span class="t">Send one command</span><br><span class="d">From your control panel, run one command. Do not rush. Say what you are about to do first.</span></div></div>
+  <div class="step"><span class="n">4</span><div><span class="t">Show the result on your screen</span><br><span class="d">The SMS, the location, the photo, or the file. Read it out loud. Say what it could have been in real life.</span></div></div>
+  <div class="step"><span class="n">5</span><div><span class="t">Reset and repeat with another command</span><br><span class="d">Do one command at a time. SMS, then location, then camera, then storage. Pause after each one.</span></div></div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">5</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-slide="6">
+  <span class="speaker-tag a">SPEAKER A</span>
+  <span class="kicker">PART 1 · WHAT THE APP CAN ACTUALLY DO</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">The commands behind the calculator</h1>
+  <p class="sub">Not theory. These are the hands the attacker gets on your phone.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.2in;margin-top:0.25in">
+    <div class="card">
+      <div class="dots" style="margin-bottom:0.1in"><span class="dot danger"></span></div>
+      <h3 style="color:var(--danger)">READ SMS</h3>
+      <p class="speech">Grab your text messages. OTPs, alerts, login codes. Right off the device.</p>
+    </div>
+    <div class="card">
+      <div class="dots" style="margin-bottom:0.1in"><span class="dot danger"></span></div>
+      <h3 style="color:var(--danger)">GET LOCATION</h3>
+      <p class="speech">Turn on location and send where the phone is, again and again.</p>
+    </div>
+    <div class="card">
+      <div class="dots" style="margin-bottom:0.1in"><span class="dot danger"></span></div>
+      <h3 style="color:var(--danger)">SNAP WITH CAMERA</h3>
+      <p class="speech">Take a photo without you seeing the camera light, through the app.</p>
+    </div>
+    <div class="card">
+      <div class="dots" style="margin-bottom:0.1in"><span class="dot danger"></span></div>
+      <h3 style="color:var(--danger)">GRAB STORAGE</h3>
+      <p class="speech">Reach into your files, photos, downloads, and pull them out.</p>
+    </div>
+    <div class="card">
+      <div class="dots" style="margin-bottom:0.1in"><span class="dot danger"></span></div>
+      <h3 style="color:var(--danger)">KEEP THE LINE OPEN</h3>
+      <p class="speech">Stay connected so the attacker can come back later, not just once.</p>
+    </div>
+  </div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">6</div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-slide="7">
+  <span class="speaker-tag a">SPEAKER A</span>
+  <span class="kicker">PART 1 · WHAT THIS DEMO IS REALLY SHOWING</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">The app looked boring. That was the trap.</h1>
+  <p class="sub">If it looked scary, nobody would open it. The real attacks look normal.</p>
+  <div class="box" style="margin-top:0.25in">
+    <p style="font-size:13px;color:var(--accent);font-weight:bold;margin:0">The demo in one sentence</p>
+    <p class="bigline" style="margin-top:0.16in">A plain-looking app can talk to a server anywhere in the world,<br>and from there reach into your SMS, your location, your camera, your files.</p>
+  </div>
+  <div class="greenblock" style="margin-top:0.3in">
+    <ul class="list" style="margin:0">
+      <li>Two-step is not a slogan. It is a second door.</li>
+      <li>An OTP is not a random number. It is the key to a lot of accounts.</li>
+      <li>A message that feels urgent is often the moment they count on.</li>
+    </ul>
+  </div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">7</div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-slide="8">
+  <span class="speaker-tag b">SPEAKER B</span>
+  <span class="kicker">PART 2 · HOW A WHATSAPP ACCOUNT GETS TAKEN</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">It usually starts with one SMS</h1>
+  <p class="sub">Not a big technical break-in. One message, one tap, one code.</p>
+  <ul class="list" style="margin-top:0.25in">
+    <li>Someone gets your phone number.</li>
+    <li>They ask WhatsApp to send a login code to your number.</li>
+    <li>The code comes as an SMS to your phone.</li>
+    <li>If they can read that SMS, they can log in as you.</li>
+    <li>After that, they can message your contacts as you. That is where the damage spreads.</li>
+  </ul>
+  <div class="greenblock" style="margin-top:0.3in;width:5.5in;align-self:flex-start">
+    <p style="font-size:12px;color:var(--blue);font-weight:bold;margin:0">the chain, in order</p>
+    <ul class="list" style="margin-top:0.12in">
+      <li>Attacker has your phone number</li>
+      <li>Triggers WhatsApp verification</li>
+      <li>OTP SMS arrives on your device</li>
+      <li>RAT or a scam reads the SMS</li>
+      <li>Attacker enters the OTP</li>
+      <li>Account is on their phone now</li>
+    </ul>
+  </div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">8</div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-slide="9">
+  <span class="speaker-tag b">SPEAKER B</span>
+  <span class="kicker">PART 2 · WALK THEM THROUGH IT IN PLAIN STEPS</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">What to show, and what to say</h1>
+  <p class="sub">Do not rush. Each step is small. Together they are the break-in.</p>
+  <div class="step"><span class="n" style="color:var(--blue)">step 0</span><div><span class="t">The setup</span><br><span class="d">You have the phone with you. The RAT is on it. The control panel is ready. You have another device to show the login side later if you want.</span></div></div>
+  <div class="step"><span class="n" style="color:var(--blue)">step 1</span><div><span class="t">Trigger a verification code</span><br><span class="d">Explain: on another device, someone can ask WhatsApp to send a code to this number. The victim did nothing wrong by having a number.</span></div></div>
+  <div class="step"><span class="n" style="color:var(--blue)">step 2</span><div><span class="t">The SMS arrives</span><br><span class="d">Show the SMS on the phone. Point out it is an OTP, a one-time password. Not a banner, not an ad. A code.</span></div></div>
+  <div class="step"><span class="n" style="color:var(--blue)">step 3</span><div><span class="t">The code gets read</span><br><span class="d">Show the command that pulls the SMS. Read the OTP out loud from your panel. Say: this is the door key.</span></div></div>
+  <div class="step"><span class="n" style="color:var(--blue)">step 4</span><div><span class="t">Login as the victim</span><br><span class="d">Explain: with that OTP, the attacker completes login on their own device. The victim can still see the phone, but the account is moving elsewhere.</span></div></div>
+  <div class="step"><span class="n" style="color:var(--blue)">step 5</span><div><span class="t">What changes after</span><br><span class="d">Contacts get messages from you. Two-step on other accounts can now be bypassed with the same SMS habit. That is the ripple.</span></div></div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">9</div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-slide="10">
+  <span class="speaker-tag b">SPEAKER B</span>
+  <span class="kicker">PART 2 · THE ONE THING THEY NEED TO UNDERSTAND</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">The OTP is the door key</h1>
+  <p class="sub">A lot of accounts use SMS codes. If they can read your SMS, they can get in.</p>
+  <div class="layout" style="margin-top:0.25in">
+    <div class="card">
+      <span class="pill blue" style="margin-bottom:0.1in;display:inline-block">SMS CODES</span>
+      <h3 style="margin-top:0.02in">Accounts that often use SMS codes</h3>
+      <ul class="list">
+        <li>WhatsApp</li>
+        <li>Telegram (sometimes)</li>
+        <li>Banking apps</li>
+        <li>Email password recovery</li>
+        <li>Social media login reset</li>
+        <li>Government and service portals</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--green-dim);border-color:#1a3a30">
+      <span class="pill red" style="margin-bottom:0.1in;display:inline-block">TOO LATE</span>
+      <h3 style="margin-top:0.02in">What the victim notices too late</h3>
+      <ul class="list">
+        <li>"My WhatsApp says a new login"</li>
+        <li>Friends tell me they got weird messages from me</li>
+        <li>I cannot log in — the code keeps going to them</li>
+        <li>Email says a password reset happened</li>
+        <li>I did not do any of this</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">10</div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-slide="11">
+  <span class="speaker-tag b">SPEAKER B</span>
+  <span class="kicker">PART 2 · HOW THEY GET YOUR NUMBER IN THE FIRST PLACE</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">Before the OTP, they need your number</h1>
+  <p class="sub">The WhatsApp takeover is the end of the story. There are small ways to the start.</p>
+  <div class="layout" style="margin-top:0.25in">
+    <div class="card">
+      <span class="pill blue" style="margin-bottom:0.1in;display:inline-block">SOURCING</span>
+      <h3 style="margin-top:0.02in">Common ways they get a number</h3>
+      <ul class="list">
+        <li>Data leaks from other sites — a phone number is often in them</li>
+        <li>Random dialing — a lot of numbers, a few people respond</li>
+        <li>A friend's account already taken — they message you from it</li>
+        <li>A fake form or "verify your account" page</li>
+        <li>A call or voice note asking for "just one quick detail"</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--green-dim);border-color:#1a3a30">
+      <span class="pill red" style="margin-bottom:0.1in;display:inline-block">WHAT HELPS THEM</span>
+      <h3 style="margin-top:0.02in">What helps them most</h3>
+      <ul class="list">
+        <li>You answer quickly when the message feels urgent</li>
+        <li>You trust a name because you know it, even if the chat is new</li>
+        <li>You tap a link before you check who sent it</li>
+        <li>You treat one code like a small thing</li>
+        <li>You do not have two-step on the account yet</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">11</div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-slide="12">
+  <span class="speaker-tag b">SPEAKER B</span>
+  <span class="kicker">PART 2 · WHAT THIS PART IS REALLY SHOWING</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">A number, one code, and a login</h1>
+  <p class="sub">The WhatsApp takeover is not magic. It is a chain of small, believable steps.</p>
+  <div class="box" style="margin-top:0.25in">
+    <p style="font-size:13px;color:var(--blue);font-weight:bold;margin:0">If you remember one thing</p>
+    <p class="bigline" style="margin-top:0.16in">A lot of damage starts with one SMS code.<br>If someone can read your SMS, they can get into more than WhatsApp.</p>
+  </div>
+  <div class="greenblock" style="margin-top:0.3in">
+    <ul class="list" style="margin:0">
+      <li>Turn on two-step on WhatsApp and Telegram.</li>
+      <li>Treat any OTP like a key. Nobody should ask for it in a message.</li>
+    </ul>
+  </div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">12</div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-slide="13">
+  <span class="speaker-tag c">SPEAKER C</span>
+  <span class="kicker">PART 3 · THE SCAMS PEOPLE FALL FOR EVERY DAY</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">The same tricks, different cover</h1>
+  <p class="sub">No hoodie. No movie scene. Just a message that looks normal.</p>
+  <p class="bigline" style="margin-top:0.2in">Most people do not get hacked by a genius.<br>They get tricked by a message that looked like it came from someone they trust.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.2in;margin-top:0.25in">
+    <div class="card">
+      <div class="dots" style="margin-bottom:0.1in"><span class="dot danger"></span></div>
+      <h3 style="color:var(--danger)">Fake OTP message</h3>
+      <p class="speech">A text says "Your account is at risk. Click here to fix it." The link is not your bank. It is not WhatsApp.</p>
+    </div>
+    <div class="card">
+      <div class="dots" style="margin-bottom:0.1in"><span class="dot danger"></span></div>
+      <h3 style="color:var(--danger)">"Is this you?" video</h3>
+      <p class="speech">A message says a video of you is going around. You click before you think. That click is the door.</p>
+    </div>
+    <div class="card">
+      <div class="dots" style="margin-bottom:0.1in"><span class="dot danger"></span></div>
+      <h3 style="color:var(--danger)">Help me, I am stuck</h3>
+      <p class="speech">A friend's account is taken, and the attacker messages you asking for a code or money. It looks like them.</p>
+    </div>
+    <div class="card">
+      <div class="dots" style="margin-bottom:0.1in"><span class="dot danger"></span></div>
+      <h3 style="color:var(--danger)">Too-good offer</h3>
+      <p class="speech">A prize, a job, a payment. It needs one small thing from you first — a code, a file, a login.</p>
+    </div>
+  </div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">13</div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-slide="14">
+  <span class="speaker-tag c">SPEAKER C</span>
+  <span class="kicker">PART 3 · HOW A SCAM MOVES, STEP BY STEP</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">Every scam has the same shape</h1>
+  <p class="sub">Once you see the shape, the message feels different.</p>
+  <div class="step"><span class="n">1</span><div><span class="t">Get your attention</span><br><span class="d">A message that looks real: a name, a logo, an urgent problem.</span></div></div>
+  <div class="step"><span class="n">2</span><div><span class="t">Make it urgent</span><br><span class="d">A timer, a threat, a friend in trouble. Urgency makes you rush.</span></div></div>
+  <div class="step"><span class="n">3</span><div><span class="t">Ask for one small thing</span><br><span class="d">A code, a tap, a file, a login. Small things feel harmless.</span></div></div>
+  <div class="step"><span class="n">4</span><div><span class="t">Use what they got</span><br><span class="d">The code opens the account. The file opens the device. The login gives control.</span></div></div>
+  <div class="step"><span class="n">5</span><div><span class="t">Go quiet</span><br><span class="d">They do not shout. They use the access quietly, for as long as they can.</span></div></div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">14</div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-slide="15">
+  <span class="speaker-tag c">SPEAKER C</span>
+  <span class="kicker">PART 3 · SHOW THEM REAL-LOOKING EXAMPLES</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">Show, do not just tell</h1>
+  <p class="sub">Use example messages on screen. Do not use real people's messages unless you have permission.</p>
+  <div class="layout" style="margin-top:0.25in">
+    <div class="amberblock">
+      <span class="pill yellow" style="margin-bottom:0.1in;display:inline-block">SHOW THIS</span>
+      <h3 style="margin-top:0.02in">Example 1 — the fake urgency message</h3>
+      <ul class="list">
+        <li>From: "WhatsApp Support"</li>
+        <li>Your account is about to be disabled.</li>
+        <li>Tap here to verify your number.</li>
+        <li>Link: bit.ly/some-random-link</li>
+        <li>Reality: the link is not WhatsApp. It looks like it.</li>
+      </ul>
+    </div>
+    <div class="greenblock">
+      <span class="pill red" style="margin-bottom:0.1in;display:inline-block">OR THIS</span>
+      <h3 style="margin-top:0.02in">Example 2 — the "friend in trouble" message</h3>
+      <ul class="list">
+        <li>From: a friend's name</li>
+        <li>Hey, I am stuck abroad, I lost my card.</li>
+        <li>Can you send me the code I just got?</li>
+        <li>I will explain in a minute.</li>
+        <li>Reality: that friend's account may already be taken.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="bigline" style="margin-top:0.3in">Read one out loud. Pause. Ask the room: <b>"Would you tap that?"</b><br>Then show why the answer should be no.</p>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">15</div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-slide="16">
+  <span class="speaker-tag c">SPEAKER C</span>
+  <span class="kicker">PART 3 · WHO THEY TARGET AND WHY</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">They do not pick the smartest target</h1>
+  <p class="sub">They pick the one most likely to click. That can be anyone, including you.</p>
+  <ul class="list" style="margin-top:0.25in">
+    <li>Busy people.</li>
+    <li>People who trust their contacts.</li>
+    <li>People on their phone a lot.</li>
+    <li>People who think "this won't happen to me."</li>
+  </ul>
+  <p class="bigline" style="margin-top:0.3in">A victim is not a mistake.<br>A victim is a person who got a message at the wrong moment.</p>
+  <div class="greenblock" style="margin-top:0.3in;width:5.7in;align-self:flex-start">
+    <span class="pill yellow" style="margin-bottom:0.1in;display:inline-block">THE PATTERN</span>
+    <h3 style="margin-top:0.04in">The pattern they rely on</h3>
+    <ul class="list" style="margin-top:0.1in">
+      <li>Same scam, new message each time</li>
+      <li>One real detail makes the rest believable</li>
+      <li>They wait for tired, rushed, distracted moments</li>
+      <li>One click is enough, if the setup is ready</li>
+    </ul>
+  </div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">16</div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-slide="17">
+  <span class="speaker-tag c">SPEAKER C</span>
+  <span class="kicker">PART 4 · WHAT YOU CAN DO, IN PRACTICE</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">Small moves that change the story</h1>
+  <p class="sub">Not a long rulebook. A few habits that stop most of this.</p>
+  <p class="bigline" style="margin-top:0.2in">The goal is simple: make it harder for someone to use your number, your codes, your trust.</p>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">17</div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-slide="18">
+  <span class="speaker-tag c">SPEAKER C</span>
+  <span class="kicker">PART 4 · THE HABITS</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">What to tell people to do tomorrow</h1>
+  <p class="sub">Pick the few that matter most for your audience. Do not drown them in a list.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.2in;margin-top:0.25in">
+    <div class="card">
+      <div class="dots" style="margin-bottom:0.1in"><span class="dot"></span></div>
+      <h3 style="color:var(--white)">Turn on two-step on WhatsApp and Telegram</h3>
+      <p class="speech">Even if they get the SMS code, they still hit a second wall. This is the single biggest one.</p>
+    </div>
+    <div class="card">
+      <div class="dots" style="margin-bottom:0.1in"><span class="dot"></span></div>
+      <h3 style="color:var(--white)">Never share an OTP, ever</h3>
+      <p class="speech">No bank, no friend, no support agent should ask for it in a message. If they do, stop.</p>
+    </div>
+    <div class="card">
+      <div class="dots" style="margin-bottom:0.1in"><span class="dot"></span></div>
+      <h3 style="color:var(--white)">If a friend asks for help by message, check another way</h3>
+      <p class="speech">A quick call or a different chat can save the account. The message may not be them.</p>
+    </div>
+    <div class="card">
+      <div class="dots" style="margin-bottom:0.1in"><span class="dot"></span></div>
+      <h3 style="color:var(--white)">Do not tap "fix your account" links in SMS</h3>
+      <p class="speech">Go to the app or the site yourself. The link is where the trap is.</p>
+    </div>
+    <div class="card">
+      <div class="dots" style="margin-bottom:0.1in"><span class="dot"></span></div>
+      <h3 style="color:var(--white)">Watch for apps that ask for more than they need</h3>
+      <p class="speech">A calculator does not need your messages. A flashlight does not need your storage. Say no.</p>
+    </div>
+    <div class="card">
+      <div class="dots" style="margin-bottom:0.1in"><span class="dot"></span></div>
+      <h3 style="color:var(--white)">Keep the phone close and the screen locked</h3>
+      <p class="speech">A phone left unlocked is an open door. A quick lock habit helps more than people think.</p>
+    </div>
+  </div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">18</div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-slide="19">
+  <span class="kicker">THE THREE LINES TO TAKE HOME</span>
+  <div class="bar"></div>
+  <h1 style="margin-top:0.07in">One line each</h1>
+  <p class="sub">Say these in your own words. They are the point of the session.</p>
+  <div style="display:flex;gap:0.2in;margin-top:0.22in">
+    <div class="who" style="flex:1">
+      <div class="topbar a"></div>
+      <p class="name">A — you</p>
+      <p class="role">A boring-looking app can be a door.</p>
+    </div>
+    <div class="who" style="flex:1">
+      <div class="topbar b"></div>
+      <p class="name">B</p>
+      <p class="role">One SMS code can take an account.</p>
+    </div>
+    <div class="who" style="flex:1">
+      <div class="topbar c"></div>
+      <p class="name">C</p>
+      <p class="role">A small habit can stop most of it.</p>
+    </div>
+  </div>
+  <div class="box" style="margin-top:0.3in">
+    <ul class="list" style="margin:0">
+      <li>Show the demo. Show the why.</li>
+      <li>Make two-step a habit, not a slogan.</li>
+      <li>Treat an urgent message like a question, not an answer.</li>
+      <li>The screen is only the front of the room.</li>
+      <li>This session is about what happens behind it.</li>
+    </ul>
+  </div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">19</div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-slide="20">
+  <div class="panel">
+    <div class="pad">
+      <span class="kicker" style="margin-bottom:0.1in">THANK YOU · QUESTIONS</span>
+      <h1 style="margin-top:0.35in">Beyond the screen</h1>
+      <p class="sub">What they do is real. What you do about it is real too.</p>
+      <ul class="list" style="margin-top:0.4in">
+        <li>Bring your questions.</li>
+        <li>Bring your doubts.</li>
+        <li>That is where the real learning starts.</li>
+      </ul>
+      <p style="font-size:18px;color:var(--accent);font-weight:bold;margin-top:0.5in">
+        Three people. One demo. A lot of things most awareness sessions only talk about.
+      </p>
+    </div>
+  </div>
+  <div class="foot">Cybersecurity Awareness — Beyond the Screen</div>
+  <div class="num">20</div>
+</section>
+
+</div>
+
+<nav class="nav">
+  <button id="prev">← prev</button>
+  <button id="next">next →</button>
+</nav>
+
+<script>
+(function(){
+  var slides = Array.from(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var current = 1;
+
+  function show(n){
+    if(n < 1) n = 1;
+    if(n > total) n = total;
+    slides.forEach(function(s){ s.classList.toggle('active', parseInt(s.dataset.slide) === n); });
+    current = n;
+    document.getElementById('prev').disabled = (n === 1);
+    document.getElementById('next').disabled = (n === total);
+    window.location.hash = '#slide-' + n;
+  }
+  function next(){ show(current + 1); }
+  function prev(){ show(current - 1); }
+
+  document.getElementById('next').addEventListener('click', next);
+  document.getElementById('prev').addEventListener('click', prev);
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); next(); }
+    if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); prev(); }
+  });
+
+  document.addEventListener('touchstart', function(e){
+    if(e.target.closest('.nav')) return;
+    var startX = e.changedTouches[0].clientX;
+    var startY = e.changedTouches[0].clientY;
+    var moved = false;
+    var up = function(e2){
+      var dx = e2.changedTouches[0].clientX - startX;
+      var dy = e2.changedTouches[0].clientY - startY;
+      moved = true;
+      if(Math.abs(dx) > Math.abs(dy)){
+        if(dx < -40) next(); else if(dx > 40) prev();
+      }
+      document.removeEventListener('touchend', up);
+    };
+    document.addEventListener('touchend', up, {once:true});
+  }, {passive:true});
+
+  window.addEventListener('hashchange', function(){
+    var m = window.location.hash.match(/#slide-(\d+)/);
+    if(m) show(parseInt(m[1]));
+  });
+  if(window.location.hash.match(/#slide-/)){
+    var m = window.location.hash.match(/#slide-(\d+)/);
+    if(m) show(parseInt(m[1]));
+  } else {
+    show(1);
+  }
+})();
+</script>
+</body>
+</html>
