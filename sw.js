@@ -1,5 +1,5 @@
-const CACHE = "de-v1";
-const ASSETS = ["/", "/index.html", "/styles.css", "/app.js", "/data.js", "/manifest.json"];
+const CACHE = "de-v2";
+const ASSETS = ["/", "/index.html", "/styles.css", "/app.js", "/data.js", "/manifest.json", "/assets/icon-192.png", "/assets/icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).catch(() => {}));
   self.skipWaiting();
