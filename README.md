@@ -40,14 +40,25 @@ Open http://localhost:8000
 
 FastAPI + SQLite backend, vanilla HTML/CSS/JS frontend.
 
-## Host on a free platform
+## Live demo (free, automatic from GitHub)
+
+GitHub Pages is enabled for this repo and deploys on every push to `master`:
+
+**https://olag-shs.github.io/digital-enforcers/**
+
+On this static host the site runs in guest mode: lessons, games, quiz, exam, certificates and progress all work, saved in the browser. Login, leaderboard and cross-device sync need the backend (see below).
+
+## Host the full app with backend (free)
 
 The repo includes `Dockerfile` and `render.yaml`.
 
-1. Push this repo to GitHub (already done at `OLAg-shs/digital-enforcers`).
-2. Create a free account at https://render.com and click **New + → Blueprint**.
-3. Pick the `digital-enforcers` repo. Render reads `render.yaml` and creates the service.
-4. Render generates `DIGITALENFORCERS_SECRET` automatically. No extra env vars are needed.
-5. Open the URL Render gives you.
+1. Create a free account at https://render.com and click **New + → Blueprint**.
+2. Pick the `digital-enforcers` repo. Render reads `render.yaml` and creates the service.
+3. Render generates `DIGITALENFORCERS_SECRET` automatically.
+4. Open the URL Render gives you.
 
 Note: Render's free tier uses an ephemeral disk. SQLite data (`digitalenforcers.db`) resets on restart. For permanent progress, move the database to a managed Postgres service later.
+
+### Vercel
+
+Vercel Hobby (free) can run FastAPI as a Python function, but its disk is read-only except a temporary `/tmp`. SQLite cannot persist there, so progress, accounts and certificates would reset. Deploying also needs your own Vercel account login or token.
