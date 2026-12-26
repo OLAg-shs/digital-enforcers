@@ -84,6 +84,16 @@ Topics: launch, phishing, passwords and 2FA, Colonial Pipeline case study, deepf
 - `marketing/videos/story-scam.mp4` — 20 s, 9:16 (1080×1920). Short story: phishing link, account drained, impact, then the event invitation. (Archive version, graphic scene style.)
 - `marketing/videos/story-scam-v2.mp4` — 61 s, 9:16 (1080×1920). Cinematic version: people, voiceover narration, and captions showing a phishing scam from one fake text to an empty bank account, ending with the event invitation.
 
+### Black Sherif "Jolie" music
+
+You must provide your own copy of the track. Mux the music into the cinematic story video with:
+
+```bash
+ffmpeg -y -i marketing/videos/story-scam-v2.mp4 -i marketing/music/jolie.mp3 -shortest -c:v copy -c:a aac -b:a 192k -filter:a "volume=0.7" -map 0:v:0 -map 1:a:0 marketing/videos/story-scam-final.mp4
+```
+
+This keeps the video as-is and adds the music on top. The voiceover on the video will still be heard.
+
 ### Apple-style flyer
 
 - `marketing/apple-flyer.png` / `marketing/apple-flyer-square.png` — clean, minimal Apple-style design (white, large type, soft shadows).
