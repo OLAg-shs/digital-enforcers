@@ -77,6 +77,15 @@ Ready-to-post content for the week after launch, in `marketing/social/`:
 
 Topics: launch, phishing, passwords and 2FA, Colonial Pipeline case study, deepfakes, games, exam and certificate.
 
+### Videos (MP4)
+
+- `marketing/videos/launch-trailer.mp4` — 21 s, 9:16 (1080×1920). Slideshow of all 7 launch posts. Use for Reels, TikTok, Shorts.
+- `marketing/videos/event-promo.mp4` — 12 s, 4:5 (1080×1350). Slow zoom over the "Beyond the Screen" flyer. Use for feed posts and Stories.
+
+### View everything
+
+Open `marketing/gallery.html` in any browser to browse all images and videos.
+
 Regenerate the QR code (needs `qrencode`):
 
 ```bash
