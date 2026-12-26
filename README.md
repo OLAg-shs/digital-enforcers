@@ -55,7 +55,16 @@ Re-render after editing (needs Node + Playwright + Chromium):
 ```bash
 node marketing/render.js          # flyer, square flyer, link-preview image
 node marketing/render-social.js   # 7-day launch pack: 7 feed posts + 7 stories
+node marketing/render-event.js    # "Beyond the Screen" event flyer (portrait + square)
 ```
+
+### "Beyond the Screen" event pack
+
+Content for the in-person cybersecurity awareness event at a church:
+
+- `beyond-the-screen.png` / `beyond-the-screen-square.png` — event flyer (portrait 2160×2700, square 2160×2160).
+- `event-flyer.html` / `render-event.js` — source and renderer.
+- `beyond-the-screen-captions.md` — 7-day countdown scripts, captions for all platforms, talking points, and filming tips.
 
 ### 7-day social launch pack
 

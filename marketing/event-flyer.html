@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Beyond the Screen — Event Flyer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #f6f2ea; }
+  .canvas {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    background:
+      radial-gradient(700px 520px at 92% -4%, rgba(217,119,6,0.16), transparent 65%),
+      radial-gradient(680px 560px at -8% 62%, rgba(31,77,77,0.10), transparent 65%),
+      #f6f2ea;
+    font-family: 'Inter', 'Noto Sans', system-ui, sans-serif; color: #1c1c1c;
+    display: flex; flex-direction: column; padding: 56px 64px 0;
+  }
+  .dots { position: absolute; top: 140px; right: -60px; width: 340px; height: 340px;
+    background-image: radial-gradient(rgba(31,77,77,0.16) 2px, transparent 2px);
+    background-size: 22px 22px; border-radius: 50%; opacity: .8; }
+  header { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .mark { width: 62px; height: 62px; border-radius: 16px; background: #1f4d4d; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 36px; }
+  .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 36px; letter-spacing: -0.5px; }
+  .pill { border: 1.5px solid rgba(31,77,77,0.35); color: #1f4d4d; border-radius: 999px;
+    padding: 12px 22px; font-size: 15px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; }
+  main { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 20px 0; }
+  .eyebrow { color: #d97706; font-weight: 700; font-size: 17px; letter-spacing: 3.5px; text-transform: uppercase; }
+  h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 96px; line-height: 0.96; letter-spacing: -2.8px; margin-top: 20px; }
+  h1 em { font-style: italic; color: #1f4d4d; }
+  .lead { margin-top: 24px; font-size: 27px; line-height: 1.42; color: #4a4540; max-width: 880px; }
+  .details { margin-top: 34px; display: flex; flex-direction: column; gap: 14px; }
+  .detail { display: flex; align-items: center; gap: 16px; font-size: 25px; font-weight: 600; color: #2a2724; }
+  .icon { flex: none; width: 40px; height: 40px; border-radius: 12px; background: #1f4d4d; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .points { margin-top: 30px; display: flex; flex-direction: column; gap: 12px; }
+  .point { display: flex; align-items: flex-start; gap: 14px; font-size: 22px; font-weight: 500; color: #2a2724; }
+  .check { flex: none; width: 30px; height: 30px; margin-top: 1px; border-radius: 50%; background: #1f4d4d; color: #fff;
+    font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  footer { position: relative; z-index: 2; margin: 18px -64px 0; background: #1f4d4d; border-top: 6px solid #d97706;
+    padding: 34px 64px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+  .cta-title { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 40px; color: #fff; letter-spacing: -0.8px; line-height: 1.05; }
+  .url { margin-top: 10px; font-size: 22px; font-weight: 600; color: #f2b35c; }
+  .meta { margin-top: 8px; font-size: 18px; color: rgba(255,255,255,0.88); }
+  .qr-card { flex: none; background: #fff; border-radius: 22px; padding: 12px 12px 10px; text-align: center; }
+  .qr-card img { width: 150px; height: 150px; display: block; }
+  .qr-card span { display: block; margin-top: 5px; font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #1f4d4d; }
+  .note { margin-top: 14px; font-size: 15px; color: rgba(255,255,255,0.65); font-style: italic; }
+
+  .canvas.square { height: 1080px; }
+  .canvas.square h1 { font-size: 84px; margin-top: 16px; letter-spacing: -2.2px; }
+  .canvas.square .lead { font-size: 23px; margin-top: 18px; }
+  .canvas.square .details { margin-top: 26px; gap: 10px; }
+  .canvas.square .detail { font-size: 21px; }
+  .canvas.square .icon { width: 34px; height: 34px; font-size: 17px; border-radius: 10px; }
+  .canvas.square .points { margin-top: 22px; gap: 9px; }
+  .canvas.square .point { font-size: 19px; }
+  .canvas.square .check { width: 26px; height: 26px; font-size: 14px; }
+  .canvas.square footer { padding: 26px 64px; }
+  .canvas.square .cta-title { font-size: 34px; }
+  .canvas.square .url { font-size: 20px; }
+  .canvas.square .meta { font-size: 16px; }
+  .canvas.square .qr-card img { width: 124px; height: 124px; }
+  .canvas.square .qr-card { padding: 10px 10px 8px; border-radius: 18px; }
+  .canvas.square .qr-card span { font-size: 10px; }
+  .canvas.square .dots { display: none; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="dots"></div>
+  <header>
+    <div class="brand">
+      <div class="mark">D</div>
+      <div class="brand-name">Digital Enforcers</div>
+    </div>
+    <div class="pill">Free event</div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Beyond the Screen</div>
+    <h1>Stay safe <em>online.</em><br />In person.</h1>
+    <p class="lead">A free cybersecurity awareness event. Scams, passwords, and how to protect your family.</p>
+    <div class="details">
+      <div class="detail"><span class="icon">📅</span><span>[DATE] at [TIME]</span></div>
+      <div class="detail"><span class="icon">📍</span><span>[CHURCH NAME], [ADDRESS]</span></div>
+      <div class="detail"><span class="icon">🎟️</span><span>Free. No registration needed.</span></div>
+    </div>
+    <div class="points">
+      <div class="point"><span class="check">&#10003;</span><span>Spot a scam message in 10 seconds</span></div>
+      <div class="point"><span class="check">&#10003;</span><span>Make your passwords strong</span></div>
+      <div class="point"><span class="check">&#10003;</span><span>Protect kids and older relatives</span></div>
+      <div class="point"><span class="check">&#10003;</span><span>Time for questions</span></div>
+    </div>
+  </main>
+
+  <footer>
+    <div>
+      <div class="cta-title">Come. Bring a friend.</div>
+      <div class="url">olag-shs.github.io/digital-enforcers</div>
+      <div class="meta">Free &nbsp;&middot;&nbsp; Everyone welcome &nbsp;&middot;&nbsp; Works on your phone</div>
+      <div class="note">Replace the bracketed text with your real details.</div>
+    </div>
+    <div class="qr-card">
+      <img src="qr-code.png" alt="QR code to open Digital Enforcers" />
+      <span>SCAN ME</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
