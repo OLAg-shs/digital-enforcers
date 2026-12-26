@@ -407,7 +407,7 @@ function renderPhishGame(area) {
       <button class="btn btn-primary btn-sm" id="checkPhish">Check</button>
       <button class="btn btn-ghost btn-sm" id="nextPhish">Next email</button>
     </div>
-    ${realWorldCard("Phishing emails trick people into revealing credentials; one click can compromise an account.")}
+    ${realWorldCard("Phishing emails trick people into revealing credentials; one click can compromise an account.", "XBkzBrXlle0")}
   `;
   area.querySelectorAll(".suspicious").forEach(span => {
     span.addEventListener("click", () => {
@@ -449,7 +449,7 @@ function renderScamGame(area) {
       <button class="choice-btn" data-choice="safe">Safe</button>
     </div>
     <div class="game-feedback" id="scamFeedback"></div>
-    ${realWorldCard(s.realWorld)}
+    ${realWorldCard(s.realWorld, s.videoId)}
   `;
   area.querySelectorAll(".choice-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -496,7 +496,7 @@ function renderPwLab(area) {
       <p class="strength-text" id="pwText">Start typing</p>
       <ul id="pwTips" style="margin-top:12px; color:var(--muted); font-size:14px;"></ul>
     </div>
-    ${realWorldCard("Strong unique passwords stop credential stuffing attacks.")}
+    ${realWorldCard("Strong unique passwords stop credential stuffing attacks.", "vKPGZHoHX8k")}
   `;
   const input = document.getElementById("pwInput");
   input.addEventListener("input", () => {
@@ -530,7 +530,7 @@ function renderUrlGame(area) {
       ${options.map((o, i) => `<button class="choice-btn url-choice" data-i="${i}" data-val="${o}">${o}</button>`).join("")}
     </div>
     <div class="game-feedback" id="urlFeedback"></div>
-    ${realWorldCard(u.note)}
+    ${realWorldCard(u.note, u.videoId || "XBkzBrXlle0")}
   `;
   area.querySelectorAll(".url-choice").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -577,7 +577,7 @@ function renderWwydGame(area) {
       ${s.choices.map((c, i) => `<button class="choice-btn" data-i="${i}">${c}</button>`).join("")}
     </div>
     <div class="game-feedback" id="wwydFeedback"></div>
-    ${realWorldCard(s.realWorld)}
+    ${realWorldCard(s.realWorld, s.videoId)}
   `;
   area.querySelectorAll(".choice-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -624,7 +624,7 @@ function renderBreachGame(area) {
       ${s.options.map((o, i) => `<button class="choice-btn" data-i="${i}">${o}</button>`).join("")}
     </div>
     <div class="game-feedback" id="breachFeedback"></div>
-    ${realWorldCard(s.realWorld)}
+    ${realWorldCard(s.realWorld, s.videoId)}
   `;
   area.querySelectorAll(".choice-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -673,7 +673,7 @@ function renderDeepfakeGame(area) {
       <button class="choice-btn" data-choice="fake">Fake</button>
     </div>
     <div class="game-feedback" id="dfFeedback"></div>
-    ${realWorldCard(s.realWorld)}
+    ${realWorldCard(s.realWorld, s.videoId)}
   `;
   area.querySelectorAll(".choice-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -720,7 +720,7 @@ function renderIncidentGame(area) {
       ${s.choices.map((c, i) => `<button class="choice-btn" data-i="${i}">${c}</button>`).join("")}
     </div>
     <div class="game-feedback" id="incFeedback"></div>
-    ${realWorldCard(s.realWorld)}
+    ${realWorldCard(s.realWorld, s.videoId)}
   `;
   area.querySelectorAll(".choice-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -768,7 +768,7 @@ function renderPrivacyGame(area) {
       ${s.choices.map((c, i) => `<button class="choice-btn" data-i="${i}">${c}</button>`).join("")}
     </div>
     <div class="game-feedback" id="privFeedback"></div>
-    ${realWorldCard(s.realWorld)}
+    ${realWorldCard(s.realWorld, s.videoId)}
   `;
   area.querySelectorAll(".choice-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -815,7 +815,7 @@ function renderSetupGame(area) {
       ${s.choices.map((c, i) => `<button class="choice-btn" data-i="${i}">${c}</button>`).join("")}
     </div>
     <div class="game-feedback" id="setupFeedback"></div>
-    ${realWorldCard(s.realWorld)}
+    ${realWorldCard(s.realWorld, s.videoId)}
   `;
   area.querySelectorAll(".choice-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -1122,6 +1122,7 @@ function renderExam() {
     <div class="quiz-feedback" id="examFeedback"></div>
     <div class="quiz-nav">
       <span class="quiz-score">Score: ${examScore}/${examQuestions.length}</span>
+      <button class="btn btn-primary btn-sm" id="nextExam" disabled>Next</button>
     </div>
   `;
   box.querySelectorAll(".quiz-option").forEach(btn => {
@@ -1139,11 +1140,13 @@ function renderExam() {
       fb.textContent = correct ? "Correct!" : "Not quite.";
       fb.className = "quiz-feedback " + (correct ? "correct" : "wrong");
       if (correct) examScore++;
-      setTimeout(() => {
-        examIndex++;
-        renderExam();
-      }, 1200);
+      fb.insertAdjacentHTML("afterend", realWorldCard(q.realWorld, q.videoId));
+      document.getElementById("nextExam").disabled = false;
     });
+  });
+  document.getElementById("nextExam").addEventListener("click", () => {
+    examIndex++;
+    renderExam();
   });
 }
 
