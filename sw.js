@@ -1,4 +1,4 @@
-const CACHE = "de-v4";
+const CACHE = "de-v5";
 const ASSETS = ["index.html", "styles.css", "app.js", "data.js", "manifest.json", "assets/icon-192.png", "assets/icon-512.png"];
 
 self.addEventListener("install", (e) => {
