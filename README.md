@@ -53,8 +53,20 @@ The QR code opens **https://olag-shs.github.io/digital-enforcers/**.
 Re-render after editing (needs Node + Playwright + Chromium):
 
 ```bash
-node marketing/render.js
+node marketing/render.js          # flyer, square flyer, link-preview image
+node marketing/render-social.js   # 7-day launch pack: 7 feed posts + 7 stories
 ```
+
+### 7-day social launch pack
+
+Ready-to-post content for the week after launch, in `marketing/social/`:
+
+- `post-1.png` ... `post-7.png` — 1080×1080 square feed posts (Instagram, Facebook, LinkedIn, X, WhatsApp).
+- `story-1.png` ... `story-7.png` — 1080×1920 (Instagram/Facebook Stories, TikTok, YouTube Shorts covers).
+- `social.html` / `render-social.js` — source design and renderer.
+- `social-captions.md` — captions for every platform, TikTok/Reels scripts, alt text, hashtags, and a posting schedule.
+
+Topics: launch, phishing, passwords and 2FA, Colonial Pipeline case study, deepfakes, games, exam and certificate.
 
 Regenerate the QR code (needs `qrencode`):
 
